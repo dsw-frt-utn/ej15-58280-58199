@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="../Dsw2026Ej15.Api/Dsw2026Ej15.Api.csproj" Id="44040e64-3eb6-41af-befd-86b2fa412197" />
+  <Project Path="../Dsw2026Ej15.Data/Dsw2026Ej15.Data.csproj" Id="d8a1960d-4bc4-4fe8-b2e3-2217b1930aac" />
+  <Project Path="../Dsw2026Ej15.Domain/Dsw2026Ej15.Domain.csproj" Id="1a502db1-7ce0-40b0-b594-85f33b7c3301" />
+</Solution>
