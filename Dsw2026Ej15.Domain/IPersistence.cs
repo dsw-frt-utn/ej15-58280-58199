@@ -4,7 +4,18 @@ using System.Text;
 
 namespace Dsw2026Ej15.Domain
 {
-    internal interface IPersistence
+    public interface IPersistence
     {
+        void addDoctor (Doctor doctor);
+
+        List<Doctor> getDoctors ();
+
+        List<Doctor> getActiveDoctors();
+
+        Doctor? getDoctorById (Guid id);
+
+        void disableDoctor (Doctor doctor);
+
+        void removeDoctor (Doctor doctor);
     }
 }

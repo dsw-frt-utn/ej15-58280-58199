@@ -4,7 +4,9 @@ using System.Text;
 
 namespace Dsw2026Ej15.Domain
 {
-    internal class Speciality
+    public class Speciality : BaseEntity
     {
+        string name {  get; set; }
+        string description { get; set; }
     }
 }
