@@ -17,5 +17,7 @@ namespace Dsw2026Ej15.Domain
         void disableDoctor (Doctor doctor);
 
         void removeDoctor (Doctor doctor);
+
+        Speciality GetSpecialityById(Guid id);
     }
 }

@@ -80,5 +80,10 @@ namespace Dsw2026Ej15.Data
             return JsonSerializer.Deserialize<List<Speciality>>(json)
                    ?? new List<Speciality>();
         }
+
+        public Speciality GetSpecialityById(Guid id)
+        {
+            return specialities.Find(x => x.Id == id);
+        }
     }
 }
