@@ -1,4 +1,5 @@
 ﻿using Dsw2026Ej15.Domain;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -13,45 +14,39 @@ namespace Dsw2026Ej15.Data
         {
             _context = context;
         }
-        void IPersistence.addDoctor(Doctor doctor)
+        async Task IPersistence.addDoctor(Doctor doctor)
         {
-           _context.Doctors.Add(doctor);
-           _context.SaveChanges();
+           await _context.Doctors.AddAsync(doctor);
+           await _context.SaveChangesAsync();
         }
 
-        void IPersistence.disableDoctor(Doctor doctor)
+        async Task IPersistence.disableDoctor(Doctor doctor)
         {
-            _context.Doctors.Remove(_context.Doctors.FirstOrDefault(d => d.Id == doctor.Id));
-            _context.SaveChanges();
-            doctor.isActive = false;
-            _context.Doctors.Add(doctor);
-            _context.SaveChanges();
+            await _context.Doctors.Where(d => d.Id == doctor.Id).FirstOrDefaultAsync<Doctor>();
         }
 
-        List<Doctor> IPersistence.getActiveDoctors()
+        async Task<List<Doctor>> IPersistence.getActiveDoctors()
         {
-            return _context.Doctors.Where(d => d.isActive).ToList();
+            return await _context.Doctors.Where(d => d.isActive).ToListAsync<Doctor>();
+        }
+        async Task<Doctor?> IPersistence.getDoctorById(Guid id)
+        {
+            return await _context.Doctors.Where(d => d.Id == id).FirstOrDefaultAsync<Doctor>();
+        }
+        async Task<List<Doctor>> IPersistence.getDoctors()
+        {
+            return await _context.Doctors.ToListAsync<Doctor>();
         }
 
-        Doctor? IPersistence.getDoctorById(Guid id)
+        Task<Speciality> IPersistence.GetSpecialityById(Guid id)
         {
-            return _context.Doctors.FirstOrDefault(d => d.Id == id && d.isActive);
+            return _context.Specialities.FirstOrDefaultAsync(s => s.Id == id);
         }
-
-        List<Doctor> IPersistence.getDoctors()
+        async Task IPersistence.removeDoctor(Doctor doctor)
         {
-            return _context.Doctors.Where(_d => _d.isActive).ToList();
-        }
 
-        Speciality IPersistence.GetSpecialityById(Guid id)
-        {
-            return _context.Specialities.FirstOrDefault(d => d.Id == id);
-        }
-
-        void IPersistence.removeDoctor(Doctor doctor)
-        {
-            _context.Doctors.Remove(doctor);
-            _context.SaveChanges();
+            _context.Remove(doctor);
+            await _context.SaveChangesAsync();
         }
     }
 }
