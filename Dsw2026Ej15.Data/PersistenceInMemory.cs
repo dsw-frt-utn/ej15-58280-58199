@@ -18,46 +18,46 @@ namespace Dsw2026Ej15.Data
         public PersistenceInMemory()
         {
             doctors = new List<Doctor>();
-            specialities = LoadSpecialities();
+            specialities = LoadSpecialities().Result;
         }
 
-        public void addDoctor(Doctor doctor)
+        public async Task addDoctor(Doctor doctor)
         {
             doctors.Add(doctor);
         }
 
-        public List<Doctor> getDoctors()
+        public async Task<List<Doctor>> getDoctors()
         {
             return doctors;
         }
 
-        public List<Doctor> getActiveDoctors()
+        public async Task<List<Doctor>> getActiveDoctors()
         {
             return doctors.Where(x => x.isActive == true).ToList();
         }
 
-        public Doctor? getDoctorById(Guid id)
+        public async Task<Doctor?> getDoctorById(Guid id)
         {
             Doctor? doctor = null;
 
             doctor = doctors.FirstOrDefault(x => x.Id == id);
 
-            if (doctor == null) 
-            { 
+            if (doctor == null)
+            {
                 throw new ArgumentNullException("id");
             }
 
             return doctor;
         }
 
-        public void removeDoctor(Doctor doctor)
+        public async Task removeDoctor(Doctor doctor)
         {
             doctors.Remove(doctor);
         }
 
-        public void disableDoctor(Doctor doctor)
+        public async Task disableDoctor(Doctor doctor)
         {
-            Doctor? doctor1 = getDoctorById(doctor.Id);
+            Doctor? doctor1 = getDoctorById(doctor.Id).Result;
 
             doctors.Remove(doctor1);
 
@@ -66,7 +66,7 @@ namespace Dsw2026Ej15.Data
             doctors.Add(doctor1);
         }
 
-        private List<Speciality> LoadSpecialities()
+        private async Task<List<Speciality>> LoadSpecialities()
         {
             var path = Path.Combine(AppContext.BaseDirectory, "specialities.json");
 
@@ -81,9 +81,9 @@ namespace Dsw2026Ej15.Data
                    ?? new List<Speciality>();
         }
 
-        public Speciality GetSpecialityById(Guid id)
+        public async Task<Speciality> GetSpecialityById(Guid id)
         {
-            return specialities.Find(x => x.Id == id);
+            throw new NotImplementedException();
         }
     }
 }

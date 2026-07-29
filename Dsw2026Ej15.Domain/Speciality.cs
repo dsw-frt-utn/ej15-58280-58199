@@ -6,7 +6,8 @@ namespace Dsw2026Ej15.Domain
 {
     public class Speciality : BaseEntity
     {
-        string name {  get; set; }
-        string description { get; set; }
+        public string name { get; set; }
+        public string description { get; set; }
+        public Speciality() { }
     }
 }

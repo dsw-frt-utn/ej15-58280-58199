@@ -6,18 +6,18 @@ namespace Dsw2026Ej15.Domain
 {
     public interface IPersistence
     {
-        void addDoctor (Doctor doctor);
+        Task addDoctor(Doctor doctor);
 
-        List<Doctor> getDoctors ();
+        Task<List<Doctor>> getDoctors();
 
-        List<Doctor> getActiveDoctors();
+        Task<List<Doctor>> getActiveDoctors();
 
-        Doctor? getDoctorById (Guid id);
+        Task<Doctor?> getDoctorById(Guid id);
 
-        void disableDoctor (Doctor doctor);
+        Task disableDoctor(Doctor doctor);
 
-        void removeDoctor (Doctor doctor);
+        Task removeDoctor(Doctor doctor);
 
-        Speciality GetSpecialityById(Guid id);
+        Task<Speciality> GetSpecialityById(Guid id);
     }
 }
